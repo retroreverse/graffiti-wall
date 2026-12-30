@@ -27,3 +27,18 @@ python3 build.py --target utils  # support utilities only
 ```
 
 Original per-target handoff and recovery notes are preserved in `dos/`, `nt/`, `utils/`, or `docs/`.
+
+## Known Original Bugs & DOS/NT Divergences (For Future Light-Patch Pass)
+
+> Kept verbatim in this repository to preserve byte-exactness (`cmp -s` exit 0). Planned for cleanup in a future light-patch branch.
+
+- **Preserved original bugs / `(sic)` quirks:**
+  - `CHRWALL.C`: /* (sic) any value past the end */
+  - `CHRWALL.C`: /* (sic) set twice, restored once */
+  - `CHRWALL.C`: /* (sic) rdrbb is left open */
+- **Documented match-only forms, quirks & divergences (from original handoff/recovery docs):**
+  - *Reference:*
+    - the uninitialised globals are in the reverse of their order in memory;
+    - `walstt`: no `break` after the last case (with one, 3 bytes too many);
+    - `walglo`: `atoi`, which Borland defines as `((int) atol(s))`.
+
