@@ -120,7 +120,6 @@ struct wallrec wall;               /* CHRWALL.DAT record buffer            */
  * Initialize the module.
  * Open the message and data files, create the demo and first wall records if
  * missing, check the activation code and register the global commands.
- * Original address: 0001:01A8.
  */
 void EXPORT
 init__chrwall(void)
@@ -178,7 +177,6 @@ init__chrwall(void)
 /*
  * Handle a line of input from a user in the module.
  * Dispatch on the user's substate; return 0 to leave the module.
- * Original address: 0001:0434.
  */
 int
 walstt(void)
@@ -430,7 +428,6 @@ walstt(void)
 /*
  * Show the next page of the wall with authors and numbers, for the sysop.
  * Read on from wptr->msgno, advance it and update the user's reader record.
- * Original address: 0001:0AEC.
  */
 void
 syspage(void)
@@ -467,7 +464,6 @@ syspage(void)
 /*
  * Show the next page of the wall in rotating colours, for a user.
  * Read on from wptr->msgno, advance it and update the user's reader record.
- * Original address: 0001:0C45.
  */
 void
 usrpage(void)
@@ -507,7 +503,6 @@ usrpage(void)
 /*
  * Has the current user written the last two messages?
  * Holders of the sysop key are never held back.
- * Original address: 0001:0DB9.
  */
 int
 wrotlast(void)
@@ -522,7 +517,6 @@ wrotlast(void)
 /*
  * Add a message by the current user to the wall.
  * Take the next number and remember the last two writers.
- * Original address: 0001:0E12.
  */
 int
 addmsg(char *text)
@@ -546,7 +540,6 @@ addmsg(char *text)
 /*
  * Handle the global commands ;wall (read) and ;graf (write).
  * Return -1 if the line was one of them, 0 if not.
- * Original address: 0001:0F29.
  */
 int
 walglo(void)
@@ -635,7 +628,6 @@ walglo(void)
 /*
  * Nightly cleanup: drop the oldest messages and count down the demo.
  * Keep about KEEPMSG messages; recreate the demo record if it is gone.
- * Original address: 0001:1269.
  */
 void
 walmcu(void)
@@ -667,7 +659,6 @@ walmcu(void)
 /*
  * Load, or create, the reader record of a user who logs on.
  * Return 0, as the server expects of a logon routine with nothing to say.
- * Original address: 0001:139F.
  */
 int
 wallon(void)
@@ -687,7 +678,6 @@ wallon(void)
 
 /*
  * Write back the reader record of a user who hangs up.
- * Original address: 0001:1455.
  */
 void
 walhup(void)
@@ -706,7 +696,6 @@ walhup(void)
 
 /*
  * Close the files at system shutdown.
- * Original address: 0001:150D.
  */
 void
 walfin(void)
@@ -718,7 +707,6 @@ walfin(void)
 /*
  * Retain the shipped internal support routine.
  * Keep its inputs, state updates and evaluation order unchanged.
- * Original address: 0001:1535.
  */
 void
 gencode(void)
@@ -748,7 +736,6 @@ gencode(void)
 /*
  * Check the current input line for profanity.
  * Return 1 if the message must be refused; send any output already prepared.
- * Original address: 0001:1802.
  */
 int
 chkpfn(void)
