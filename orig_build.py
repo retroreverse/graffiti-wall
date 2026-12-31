@@ -10,7 +10,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SRC, OBJ, REF, DLL = HERE / 'SRC', HERE / 'obj', HERE / 'ref', HERE / 'CHRWALL.DLL'
-KITS = Path.home().joinpath('agent/dedos') / 'research/mbbs-62-td/toolchain'
+KITS = Path(os.environ.get('RETRO_WORKSPACE', '.')) / 'research/mbbs-62-td/toolchain'
 MOUNTS = {
     'b': KITS / 'BC31',     # Borland C++ 3.1: BCC, TLINK 5.1
     'p': KITS / 'RUN286',   # Phar Lap 286|DOS-Extender SDK
