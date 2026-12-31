@@ -9,12 +9,12 @@ Unified MajorBBS / Worldgroup source repository (DOS + NT + support utilities).
 | **Module / Game** | Graffiti Wall |
 | **DLL / Binary ID(s)** | `CHRWALL.DLL` |
 | **Version(s)** | 1.3 |
-| **DOS Platform** | Yes (BC++ 3.1/4.52 NE16) |
-| **NT Platform** | No |
-| **DOS Byte-Exact** | Whole-DLL Exact |
-| **NT Byte-Exact** | N/A |
+| **DOS Platform** | Yes (BC++ 3.1 NE16) |
+| **NT Platform** | Yes (BC++ 5.0 PE32, WG3 NT Port) |
+| **DOS Byte-Exact** | Tier 1 — Whole-DLL Exact (`cmp -s` exit 0) |
+| **NT Byte-Exact** | N/A (new Worldgroup 3.x NT port) |
 | **Humanization** | Full |
-| **Source Unification** | Single-platform clean repository |
+| **Source Unification** | Unified single-source DOS + NT (`#ifdef GCWINNT`) |
 | **Support Utilities** | None |
 
 ## Build & Verification
@@ -26,7 +26,13 @@ python3 build.py --target nt     # NT only  (or BUILD_TARGET=nt)
 python3 build.py --target utils  # support utilities only
 ```
 
-Original per-target handoff and recovery notes are preserved in `dos/`, `nt/`, `utils/`, or `docs/`.
+Original per-target handoff and recovery notes are preserved in `HANDOFF.md` and `RELEASE_NOTES.md`.
+
+### Worldgroup 3.x NT Port (`nt/`)
+
+- Builds `CHRWALL.DLL` (16,384 bytes, exports `_init__chrwall`, imports from `WGSERVER.EXE`, `GALGSBL.DLL`, `cw3220mt.DLL`, `KERNEL32.DLL`) from the unified `SRC/CHRWALL.C` source using Borland C++ 5.0 (`nt/build.py` or native Windows `nt/BUILD.BAT`).
+- Uses `nt/wg3_compat.c` for Btrieve-to-DFA wrappers, `usroff(usrnum)->pfnacc` for 256-channel safety, and `#pragma pack(push, 1)` to preserve the exact 252-byte `CHRWALL.DAT` and 128-byte `CHRWALLU.DAT` Btrieve record layouts.
+- See `RELEASE_NOTES.md` for the drop-in sysop package manifest and installation instructions.
 
 ## Known Original Bugs & DOS/NT Notes
 

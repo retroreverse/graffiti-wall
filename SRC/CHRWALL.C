@@ -45,6 +45,9 @@
 #define SSSYSPG  15                /*   sysop: between pages               */
 #define SSPAGE   20                /*   user: between pages                */
 
+#ifdef GCWINNT
+#pragma pack(push, 1)
+#endif
 struct wallrec {                   /* CHRWALL.DAT record                   */
      char key[KEYSZ];              /* +0x00 message number, as text        */
      long msgno;                   /* +0x0F message number                 */
@@ -58,6 +61,11 @@ struct reader {                    /* CHRWALLU.DAT record                  */
      long count;                   /* +0x1E last page length, or demo days */
      char spare[RDRSIZ-UIDSIZ-sizeof(long)]; /* +0x22 unused               */
 };
+#ifdef GCWINNT
+#pragma pack(pop)
+typedef char _chk_wallrec_sz[sizeof(struct wallrec) == WALSIZ ? 1 : -1];
+typedef char _chk_reader_sz[sizeof(struct reader) == RDRSIZ ? 1 : -1];
+#endif
 
 struct wallusr {                   /* per-channel data                     */
      long count;                   /* +0x00 reader.count at logon          */
@@ -103,7 +111,11 @@ char regtab[]={                    /* digit positions and weights, gencode()*/
      2,6,0                        /*   the last three are never used      */
 };
 
+#ifdef GCWINNT
+HMCVFILE wallmb;                   /* message file block                   */
+#else
 FILE *wallmb;                      /* message file block                   */
+#endif
 BTVFILE *wallbb;                   /* CHRWALL.DAT file block               */
 BTVFILE *rdrbb;                    /* CHRWALLU.DAT file block              */
 long newest;                       /* number of the newest message         */
@@ -745,12 +757,20 @@ chkpfn(void)
      if (profok) {
           return(0);
      }
+#ifdef GCWINNT
+     if (usroff(usrnum)->pfnacc > KICKPFN) {
+#else
      if (user[usrnum].pfnacc > KICKPFN) {
+#endif
           btuinj(usrnum,RING);
           prf("");
           refuse=1;
      }
+#ifdef GCWINNT
+     else if (pfnlvl >= 2 && usroff(usrnum)->pfnacc > SCOLDPFN) {
+#else
      else if (pfnlvl >= 2 && user[usrnum].pfnacc > SCOLDPFN) {
+#endif
           prfmsg(RAUNCH);
           refuse=1;
      }
